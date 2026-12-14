@@ -102,7 +102,7 @@
     <div class="gate-top">
       <div class="gate-info">
         <h3>🔒 교원 전용 보안 코드 인증</h3>
-        <p>외부 유출 방지를 위해 대구서부고 교원 전용 보안 코드를 입력하시면 아래 4가지 프로그램 및 버전이 즉시 활성화됩니다.</p>
+        <p>외부 유출 방지를 위해 대구서부고 교원 전용 보안 코드를 입력하시면 아래 3가지 웹 툴킷 및 앱이 즉시 활성화됩니다.</p>
       </div>
       <div class="gate-form">
         <input type="password" id="passcode-input" class="gate-input" placeholder="교원 전용 보안 코드 입력" inputmode="numeric" autocomplete="off">
@@ -135,24 +135,7 @@
       </div>
     </div>
 
-    <!-- 2. Windows 버전 -->
-    <div class="dl-card win">
-      <div>
-        <span class="dl-tag">💻 오프라인·로컬 엑셀 저장용 (선택)</span>
-        <h2>Windows 버전 다운로드</h2>
-        <p>로컬 엑셀 자동 저장이나 교실 PC 단독 실행이 필요할 때 사용하는 설치형 패키지(<code>실행하기.vbs</code>)입니다.</p>
-        <ul class="dl-features">
-          <li>압축 해제 후 <b>실행하기.vbs</b> 더블클릭 시 즉시 구동</li>
-          <li>창 닫기(<code>X</code>) 시 백그라운드 서버 3초 내 자동 종료</li>
-          <li>수업 기록 로컬 엑셀(<code>.xlsx</code>) 저장 &amp; 시작 시 자동 업데이트</li>
-        </ul>
-      </div>
-      <div class="dl-actions">
-        <button type="button" id="btn-win" class="dl-btn locked">🔒 보안 코드 입력 후 Windows 버전(.zip)</button>
-      </div>
-    </div>
-
-    <!-- 3. Android 버전 -->
+    <!-- 2. Android 버전 -->
     <div class="dl-card android">
       <div>
         <span class="dl-tag">📲 스마트폰 · 태블릿 전용 앱</span>
@@ -169,7 +152,7 @@
       </div>
     </div>
 
-    <!-- 4. 개념마스터 (ConceptMaster) APK — GitHub 실시간 자동 연동 -->
+    <!-- 3. 개념마스터 (ConceptMaster) APK — GitHub 실시간 자동 연동 -->
     <div class="dl-card concept">
       <div>
         <span class="dl-tag">📚 개념 학습 · GitHub 자동 연동</span>
@@ -190,7 +173,6 @@
 </main>
 
 <script>
-let WIN_DRIVE_URL = "https://drive.google.com/uc?export=download&id=1o0YeSVcn29qEsTDcvHV4JwjlWuNuhTvA";
 let WEB_APP_URL = "https://wonsanggo-ai.github.io/Dshdownload/app/";
 let WEB_HTML_URL = "https://script.google.com/macros/s/AKfycbyNvEAB6SKwAOuCpuCUyG0n6qr_xX3gddsBvmNNVyHO1nJK_3n1AYGP6OwT4B1yW9CKiA/exec";
 let APK_DRIVE_URL = "https://drive.google.com/uc?export=download&id=1TBcIUjfxqolFUMxuQdkCzM3P7a3tRUGX";
@@ -210,7 +192,6 @@ function verifyCode() {
   const inp = document.getElementById('passcode-input');
   const val = (inp ? inp.value : '').trim();
   const msg = document.getElementById('gate-msg');
-  const bWin = document.getElementById('btn-win');
   const bWeb = document.getElementById('btn-web');
   const bWebHtml = document.getElementById('btn-web-html');
   const bApk = document.getElementById('btn-apk');
@@ -220,14 +201,12 @@ function verifyCode() {
   if (isValidCode(val)) {
     unlocked = true;
     msg.className = 'gate-status ok';
-    msg.textContent = '✅ 대구서부고 교원 보안 코드 인증 완료! 원하시는 프로그램(학습 툴킷 · 개념마스터)을 선택하세요.';
-    bWin.classList.remove('locked');
+    msg.textContent = '✅ 대구서부고 교원 보안 코드 인증 완료! 원하시는 프로그램(교사 웹용 · 안드로이드 앱 · 개념마스터)을 선택하세요.';
     bWeb.classList.remove('locked');
     bApk.classList.remove('locked');
     if (bCm) bCm.classList.remove('locked');
     if (bWebHtml) bWebHtml.classList.add('show');
     if (bCmPage) bCmPage.classList.add('show');
-    bWin.textContent = '💻 Windows 버전 (v' + CURRENT_VER + ' .zip) 다운로드';
     bWeb.textContent = '🌐 교사 웹용(무설치) 바로 열기 ↗';
     bApk.textContent = '📲 Android 버전 (v' + CURRENT_VER + ' .apk) 다운로드';
     if (bCm) bCm.textContent = '📲 개념마스터 (' + CM_VER_LABEL + ' .apk) 다운로드';
@@ -235,7 +214,6 @@ function verifyCode() {
     unlocked = false;
     msg.className = 'gate-status err';
     msg.textContent = '❌ 보안 코드가 올바르지 않습니다. 교원 전용 보안 코드를 다시 확인해 주세요.';
-    bWin.classList.add('locked');
     bWeb.classList.add('locked');
     bApk.classList.add('locked');
     if (bCm) bCm.classList.add('locked');
@@ -255,7 +233,7 @@ function triggerDownload(kind) {
     if (inp) inp.focus();
     return;
   }
-  let targetUrl = WIN_DRIVE_URL;
+  let targetUrl = WEB_APP_URL;
   if (kind === 'web') targetUrl = WEB_APP_URL;
   else if (kind === 'web-html') targetUrl = WEB_HTML_URL;
   else if (kind === 'apk') targetUrl = APK_DRIVE_URL;
@@ -269,7 +247,6 @@ function triggerDownload(kind) {
 document.addEventListener('DOMContentLoaded', () => {
   const inp = document.getElementById('passcode-input');
   const btnVerify = document.getElementById('btn-verify-code');
-  const bWin = document.getElementById('btn-win');
   const bWeb = document.getElementById('btn-web');
   const bWebHtml = document.getElementById('btn-web-html');
   const bApk = document.getElementById('btn-apk');
@@ -286,7 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   if (btnVerify) btnVerify.addEventListener('click', verifyCode);
-  if (bWin) bWin.addEventListener('click', () => triggerDownload('win'));
   if (bWeb) bWeb.addEventListener('click', () => triggerDownload('web'));
   if (bWebHtml) bWebHtml.addEventListener('click', () => triggerDownload('web-html'));
   if (bApk) bApk.addEventListener('click', () => triggerDownload('apk'));
@@ -310,7 +286,6 @@ document.addEventListener('DOMContentLoaded', () => {
           if (vc) vc.textContent = 'v' + CURRENT_VER;
           const nt = document.getElementById('live-notes-text');
           if (nt && notes) nt.textContent = notes;
-          if (winUrl && winUrl.startsWith('http')) WIN_DRIVE_URL = winUrl;
           if (apkUrl && apkUrl.startsWith('http')) APK_DRIVE_URL = apkUrl;
           if (webUrl && webUrl.startsWith('http')) WEB_HTML_URL = webUrl;
           if (unlocked) verifyCode();

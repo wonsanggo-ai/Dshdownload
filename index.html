@@ -139,11 +139,11 @@
     <div class="dl-card android">
       <div>
         <span class="dl-tag">📲 스마트폰 · 태블릿 전용 앱</span>
-        <h2>Android 버전 (APK) 다운로드</h2>
-        <p>대구서부고 학교 로고 아이콘과 모바일 맞춤 레이아웃이 적용된 안드로이드 전용 앱(<code id="apk-ver-code">v1.6.0</code>)입니다.</p>
+        <h2>Android 버전 (APK · 전체화면)</h2>
+        <p>대구서부고 학교 로고 아이콘과 상태바·주소창 없는 완전 전체화면 모드가 적용된 안드로이드 전용 앱(<code id="apk-ver-code">v1.6.1</code>)입니다.</p>
         <ul class="dl-features">
-          <li>모바일 가로 넘침 방지 및 모둠 역할 배정·즉석 설문 터치 최적화</li>
-          <li>1·2학년 16개 학급 + 2학년 IB 13개 과목 내 담당 학급 선택</li>
+          <li>상단 주소창·상태바 숨김 완전 전체화면(Immersive Fullscreen) 적용</li>
+          <li>최신 웹 툴킷 자동 연동 — 웹이 업데이트되면 앱 재설치 없이 자동 반영</li>
           <li><b>업데이트 안내</b>: 구버전 앱이 깔려 있다면 <b>기존 앱 삭제 후 새 APK를 설치</b>해 주세요</li>
         </ul>
       </div>
@@ -286,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (vc) vc.textContent = 'v' + CURRENT_VER;
           const nt = document.getElementById('live-notes-text');
           if (nt && notes) nt.textContent = notes;
-          if (apkUrl && apkUrl.startsWith('http')) APK_DRIVE_URL = apkUrl;
+          if (apkUrl && apkUrl.startsWith('http') && !window.__DSH_GH_APK_LOCKED__) APK_DRIVE_URL = apkUrl;
           if (webUrl && webUrl.startsWith('http')) WEB_HTML_URL = webUrl;
           if (unlocked) verifyCode();
           break;
@@ -302,6 +302,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const sc = document.createElement('script');
   sc.src = 'https://docs.google.com/spreadsheets/d/1RHkABCX_SYk7MGObL5BJ0aWSmvZWDqeelpY--jG4RgM/gviz/tq?headers=0&sheet=' + encodeURIComponent('버전관리') + '&tqx=responseHandler:dshDlCenterCb&t=' + Date.now();
   document.head.appendChild(sc);
+
+  // GitHub(wonsanggo-ai/Dshdownload) 최신 전체화면 APK 릴리스 자동 연동
+  (async function syncDshFullscreenApk() {
+    try {
+      const r = await fetch('https://api.github.com/repos/wonsanggo-ai/Dshdownload/releases/latest', { cache: 'no-store' });
+      if (!r.ok) return;
+      const rel = await r.json();
+      const asset = Array.isArray(rel.assets) ? rel.assets.find(a => a && /\.apk$/i.test(a.name || '')) : null;
+      if (asset && asset.browser_download_url) {
+        APK_DRIVE_URL = asset.browser_download_url;
+        window.__DSH_GH_APK_LOCKED__ = true;
+        const tag = String(rel.tag_name || '').replace(/^v/i, '').replace(/-fullscreen$/i, '');
+        const vc = document.getElementById('apk-ver-code');
+        if (vc && tag) vc.textContent = 'v' + tag + ' 전체화면';
+        if (unlocked) verifyCode();
+      }
+    } catch (e) {}
+  })();
 
   // GitHub(wonsanggo-ai/conceptmaster) 실시간 자동 연동 (Releases -> 저장소 APK -> index.html 내 APK 링크 순서로 자동 탐색)
   (async function syncConceptMasterFromGitHub() {

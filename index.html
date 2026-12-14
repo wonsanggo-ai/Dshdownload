@@ -61,7 +61,6 @@
   }
   .dl-card.web { border-color: #F3C677; background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%); }
   .dl-card.concept { border-color: #C7D2FE; background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%); }
-  .dl-card.atl { border-color: #93C5FD; background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%); }
   .dl-tag {
     display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800;
     background: #EAF2FB; color: var(--navy); margin-bottom: 8px;
@@ -69,7 +68,6 @@
   .dl-card.web .dl-tag { background: #FEF3C7; color: #92400E; }
   .dl-card.android .dl-tag { background: #E6F5F3; color: var(--teal); }
   .dl-card.concept .dl-tag { background: #EEF2FF; color: #3730A3; }
-  .dl-card.atl .dl-tag { background: #E0F2FE; color: #075985; }
   .dl-card h2 { margin: 0 0 8px; font-size: 20px; color: var(--navy); }
   .dl-card p { margin: 0 0 12px; font-size: 13.5px; color: #4A607A; }
   .dl-features { margin: 0 0 18px; padding-left: 18px; font-size: 13px; color: #364B63; }
@@ -82,7 +80,6 @@
   .dl-card.web .dl-btn { background: var(--amber); }
   .dl-card.android .dl-btn { background: var(--teal); }
   .dl-card.concept .dl-btn { background: #4338CA; }
-  .dl-card.atl .dl-btn { background: #0369A1; }
   .dl-card.concept .dl-sub-btn { border-color: #C7D2FE; background: #EEF2FF; color: #3730A3; }
   .dl-btn.locked { background: #95A7BE !important; cursor: not-allowed; }
   .dl-sub-btn {
@@ -105,7 +102,7 @@
     <div class="gate-top">
       <div class="gate-info">
         <h3>🔒 교원 전용 보안 코드 인증</h3>
-        <p>외부 유출 방지를 위해 대구서부고 교원 전용 보안 코드를 입력하시면 아래 5가지 프로그램 및 웹 툴킷이 즉시 활성화됩니다.</p>
+        <p>외부 유출 방지를 위해 대구서부고 교원 전용 보안 코드를 입력하시면 아래 4가지 프로그램 및 버전이 즉시 활성화됩니다.</p>
       </div>
       <div class="gate-form">
         <input type="password" id="passcode-input" class="gate-input" placeholder="교원 전용 보안 코드 입력" inputmode="numeric" autocomplete="off">
@@ -189,23 +186,6 @@
         <button type="button" id="btn-cm-page" class="dl-sub-btn">🌐 개념마스터 배포 페이지 · GitHub 열기 ↗</button>
       </div>
     </div>
-
-    <!-- 5. IB ATL 툴킷 (설치 없는 웹 · 구글 시트 실시간 연동) -->
-    <div class="dl-card atl">
-      <div>
-        <span class="dl-tag">🧭 IB DP · 무설치 웹 · 시트 실시간 연동</span>
-        <h2>IB ATL 수업 전략 툴킷</h2>
-        <p>별도 프로그램 설치 없이 웹에서 바로 열고, 구글 스프레드시트에 전략을 추가·수정하면 자동 반영되는 IB ATL 기능별 수업 전략 툴킷입니다.</p>
-        <ul class="dl-features">
-          <li>5개 범주 · 11개 기능 영역 · 세부 기능 134개 · 수업 전략 69개</li>
-          <li>구글 스프레드시트 실시간 자동 동기화 및 키워드 통합 검색</li>
-          <li>PC · 태블릿 · 스마트폰 어디서나 설치 없이 즉시 실행</li>
-        </ul>
-      </div>
-      <div class="dl-actions">
-        <button type="button" id="btn-atl" class="dl-btn locked">🔒 보안 코드 입력 후 IB ATL 툴킷(웹) 열기</button>
-      </div>
-    </div>
   </section>
 </main>
 
@@ -218,7 +198,6 @@ let CM_REPO = "wonsanggo-ai/conceptmaster";
 let CM_PAGE_URL = "https://wonsanggo-ai.github.io/conceptmaster/";
 let CM_REPO_URL = "https://github.com/wonsanggo-ai/conceptmaster";
 let CM_APK_URL = "https://github.com/wonsanggo-ai/conceptmaster/releases/latest";
-let ATL_WEB_URL = "https://wonsanggo-ai.github.io/dsh-atl-toolkit/";
 let CM_VER_LABEL = "최신버전";
 let CURRENT_VER = "1.6.0";
 let unlocked = false;
@@ -237,24 +216,21 @@ function verifyCode() {
   const bApk = document.getElementById('btn-apk');
   const bCm = document.getElementById('btn-cm');
   const bCmPage = document.getElementById('btn-cm-page');
-  const bAtl = document.getElementById('btn-atl');
 
   if (isValidCode(val)) {
     unlocked = true;
     msg.className = 'gate-status ok';
-    msg.textContent = '✅ 대구서부고 교원 보안 코드 인증 완료! 원하시는 프로그램(학습 툴킷 · 개념마스터 · IB ATL 툴킷)을 선택하세요.';
+    msg.textContent = '✅ 대구서부고 교원 보안 코드 인증 완료! 원하시는 프로그램(학습 툴킷 · 개념마스터)을 선택하세요.';
     bWin.classList.remove('locked');
     bWeb.classList.remove('locked');
     bApk.classList.remove('locked');
     if (bCm) bCm.classList.remove('locked');
-    if (bAtl) bAtl.classList.remove('locked');
     if (bWebHtml) bWebHtml.classList.add('show');
     if (bCmPage) bCmPage.classList.add('show');
     bWin.textContent = '💻 Windows 버전 (v' + CURRENT_VER + ' .zip) 다운로드';
     bWeb.textContent = '🌐 교사 웹용(무설치) 바로 열기 ↗';
     bApk.textContent = '📲 Android 버전 (v' + CURRENT_VER + ' .apk) 다운로드';
     if (bCm) bCm.textContent = '📲 개념마스터 (' + CM_VER_LABEL + ' .apk) 다운로드';
-    if (bAtl) bAtl.textContent = '🧭 IB ATL 툴킷(웹) 바로 열기 ↗';
   } else {
     unlocked = false;
     msg.className = 'gate-status err';
@@ -263,7 +239,6 @@ function verifyCode() {
     bWeb.classList.add('locked');
     bApk.classList.add('locked');
     if (bCm) bCm.classList.add('locked');
-    if (bAtl) bAtl.classList.add('locked');
     if (bWebHtml) bWebHtml.classList.remove('show');
     if (bCmPage) bCmPage.classList.remove('show');
   }
@@ -286,7 +261,6 @@ function triggerDownload(kind) {
   else if (kind === 'apk') targetUrl = APK_DRIVE_URL;
   else if (kind === 'cm') targetUrl = CM_APK_URL;
   else if (kind === 'cm-page') targetUrl = CM_PAGE_URL;
-  else if (kind === 'atl') targetUrl = ATL_WEB_URL;
 
   const w = window.open(targetUrl, '_blank');
   if (!w) window.location.href = targetUrl;
@@ -301,7 +275,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const bApk = document.getElementById('btn-apk');
   const bCm = document.getElementById('btn-cm');
   const bCmPage = document.getElementById('btn-cm-page');
-  const bAtl = document.getElementById('btn-atl');
 
   if (inp) {
     inp.addEventListener('input', () => {
@@ -319,7 +292,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (bApk) bApk.addEventListener('click', () => triggerDownload('apk'));
   if (bCm) bCm.addEventListener('click', () => triggerDownload('cm'));
   if (bCmPage) bCmPage.addEventListener('click', () => triggerDownload('cm-page'));
-  if (bAtl) bAtl.addEventListener('click', () => triggerDownload('atl'));
 
   const handleSheetRes = function(res) {
     try {
@@ -327,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
       for (const r of res.table.rows) {
         if (!r || !Array.isArray(r.c)) continue;
         const cellVal = (i) => (r.c[i] && (r.c[i].v != null ? r.c[i].v : r.c[i].f != null ? r.c[i].f : '')) ? String(r.c[i].v != null ? r.c[i].v : r.c[i].f).trim() : '';
-        const ver = cellVal(0), winUrl = cellVal(1), notes = cellVal(2), apkUrl = cellVal(7), webUrl = cellVal(8), webHtmlId = cellVal(9), atlUrl = cellVal(10);
+        const ver = cellVal(0), winUrl = cellVal(1), notes = cellVal(2), apkUrl = cellVal(7), webUrl = cellVal(8), webHtmlId = cellVal(9);
         if (/^v?\d+\.\d+/.test(ver)) {
           CURRENT_VER = ver.replace(/^v/i, '');
           const badge = document.getElementById('hero-ver-badge');
@@ -341,7 +313,6 @@ document.addEventListener('DOMContentLoaded', () => {
           if (winUrl && winUrl.startsWith('http')) WIN_DRIVE_URL = winUrl;
           if (apkUrl && apkUrl.startsWith('http')) APK_DRIVE_URL = apkUrl;
           if (webUrl && webUrl.startsWith('http')) WEB_APP_URL = webUrl;
-          if (atlUrl && atlUrl.startsWith('http')) ATL_WEB_URL = atlUrl;
           if (webHtmlId && !webHtmlId.startsWith('http')) {
             WEB_HTML_URL = 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(webHtmlId);
           } else if (webHtmlId && webHtmlId.startsWith('http')) {

@@ -1,0 +1,90 @@
+name: Build Fullscreen Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build and sign fullscreen APK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          BUILD_TOOLS=$(ls -d "$SDK"/build-tools/* | sort -V | tail -n 1)
+          PLATFORM=$(ls -d "$SDK"/platforms/android-* | sort -V | tail -n 1)
+          echo "Using build-tools: $BUILD_TOOLS"
+          echo "Using platform: $PLATFORM"
+
+          mkdir -p build/compiled build/gen build/classes build/dex
+
+          "$BUILD_TOOLS/aapt2" compile --dir android/res -o build/compiled/res.zip
+          "$BUILD_TOOLS/aapt2" link \
+            -o build/unsigned.apk \
+            -I "$PLATFORM/android.jar" \
+            --manifest android/AndroidManifest.xml \
+            --java build/gen \
+            build/compiled/res.zip
+
+          javac -source 11 -target 11 \
+            -classpath "$PLATFORM/android.jar" \
+            -d build/classes \
+            $(find android/src build/gen -name '*.java')
+
+          "$BUILD_TOOLS/d8" \
+            --lib "$PLATFORM/android.jar" \
+            --output build/dex \
+            $(find build/classes -name '*.class')
+
+          (cd build/dex && zip -u ../unsigned.apk classes.dex)
+          "$BUILD_TOOLS/zipalign" -f -p 4 build/unsigned.apk build/aligned.apk
+
+          keytool -genkeypair -v \
+            -keystore build/release.jks \
+            -storepass seobu2026 \
+            -keypass seobu2026 \
+            -alias dshkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Daegu Seobu High School, OU=IB, O=DSH, L=Daegu, C=KR"
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks build/release.jks \
+            --ks-pass pass:seobu2026 \
+            --key-pass pass:seobu2026 \
+            --ks-key-alias dshkey \
+            --out build/dsh-atl-toolkit-fullscreen.apk \
+            build/aligned.apk
+
+          "$BUILD_TOOLS/apksigner" verify build/dsh-atl-toolkit-fullscreen.apk
+          ls -lh build/dsh-atl-toolkit-fullscreen.apk
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.6.1-fullscreen"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" build/dsh-atl-toolkit-fullscreen.apk --clobber
+          else
+            gh release create "$TAG" build/dsh-atl-toolkit-fullscreen.apk \
+              --title "대구서부고 학습 툴킷 v1.6.1 (전체화면 Android APK)" \
+              --notes "상태바·내비게이션바 숨김 완전 전체화면(Immersive Fullscreen) 적용 및 최신 웹앱 자동 연동 APK" \
+              --latest
+          fi

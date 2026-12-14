@@ -117,12 +117,30 @@
   </section>
 
   <section class="dl-grid">
-    <!-- 1. Windows 버전 -->
+    <!-- 1. 교사 웹용(무설치) — 초고속 GitHub Pages + 마스터 구글 스프레드시트 실시간 연동 -->
+    <div class="dl-card web">
+      <div>
+        <span class="dl-tag">⭐ 추천 · 설치 불필요 · 구글 시트 실시간 연동</span>
+        <h2>교사 웹용(무설치)</h2>
+        <p>프로그램 설치나 다운로드 없이 크롬·엣지·사파리·태블릿에서 0.1초 만에 열리며, 모든 보드·학생 카드·설문이 마스터 구글 스프레드시트에 실시간 저장됩니다.</p>
+        <ul class="dl-features">
+          <li><b>설치 0</b> — PC·전자칠판·맥·아이패드·스마트폰에서 클릭 즉시 실행</li>
+          <li>구글 스프레드시트 탭별(보드·제출·피드백) 실시간 자동 기록</li>
+          <li>별도 터널 없이 학생 스마트폰(LTE/5G/와이파이) QR 즉시 입장</li>
+        </ul>
+      </div>
+      <div class="dl-actions">
+        <button type="button" id="btn-web" class="dl-btn locked">🔒 보안 코드 입력 후 교사 웹용(무설치) 실행</button>
+        <button type="button" id="btn-web-html" class="dl-sub-btn">☁️ Google Apps Script 백업 주소로 열기 ↗</button>
+      </div>
+    </div>
+
+    <!-- 2. Windows 버전 -->
     <div class="dl-card win">
       <div>
-        <span class="dl-tag">💻 교실 전자칠판 · 교사 PC용</span>
+        <span class="dl-tag">💻 오프라인·로컬 엑셀 저장용 (선택)</span>
         <h2>Windows 버전 다운로드</h2>
-        <p>검은색 CMD 창 없이 크롬으로 바로 구동되는 실행 스크립트(<code>실행하기.vbs</code>)와 로컬 엑셀 자동 저장·학생 QR 터널이 포함된 패키지입니다.</p>
+        <p>로컬 엑셀 자동 저장이나 교실 PC 단독 실행이 필요할 때 사용하는 설치형 패키지(<code>실행하기.vbs</code>)입니다.</p>
         <ul class="dl-features">
           <li>압축 해제 후 <b>실행하기.vbs</b> 더블클릭 시 즉시 구동</li>
           <li>창 닫기(<code>X</code>) 시 백그라운드 서버 3초 내 자동 종료</li>
@@ -131,24 +149,6 @@
       </div>
       <div class="dl-actions">
         <button type="button" id="btn-win" class="dl-btn locked">🔒 보안 코드 입력 후 Windows 버전(.zip)</button>
-      </div>
-    </div>
-
-    <!-- 2. 교사 웹용(무설치) — Google Apps Script 연동 -->
-    <div class="dl-card web">
-      <div>
-        <span class="dl-tag">☁️ 크롬 · 맥 · 아이패드 · Apps Script 연동</span>
-        <h2>교사 웹용(무설치)</h2>
-        <p>다운로드나 프로그램 설치 없이 웹브라우저에서 즉시 열리며, 모든 보드·학생 카드·설문이 구글 스프레드시트에 실시간 저장됩니다.</p>
-        <ul class="dl-features">
-          <li>설치 불필요 — 크롬·엣지·사파리·태블릿에서 클릭 즉시 실행</li>
-          <li>구글 스프레드시트 탭별(보드·제출·피드백) 실시간 자동 기록</li>
-          <li>별도 터널 없이 학생 스마트폰(LTE/5G/와이파이) QR 즉시 접속</li>
-        </ul>
-      </div>
-      <div class="dl-actions">
-        <button type="button" id="btn-web" class="dl-btn locked">🔒 보안 코드 입력 후 교사 웹용(무설치) 실행</button>
-        <button type="button" id="btn-web-html" class="dl-sub-btn">📄 오프라인 겸용 단일 웹파일(.html) 다운로드</button>
       </div>
     </div>
 
@@ -191,8 +191,8 @@
 
 <script>
 let WIN_DRIVE_URL = "https://drive.google.com/uc?export=download&id=1o0YeSVcn29qEsTDcvHV4JwjlWuNuhTvA";
-let WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyNvEAB6SKwAOuCpuCUyG0n6qr_xX3gddsBvmNNVyHO1nJK_3n1AYGP6OwT4B1yW9CKiA/exec";
-let WEB_HTML_URL = "https://drive.google.com/uc?export=download&id=17C3Gyi_FFRRybqIYEIQ3T5rKysiFB3yX";
+let WEB_APP_URL = "https://wonsanggo-ai.github.io/Dshdownload/app/";
+let WEB_HTML_URL = "https://script.google.com/macros/s/AKfycbyNvEAB6SKwAOuCpuCUyG0n6qr_xX3gddsBvmNNVyHO1nJK_3n1AYGP6OwT4B1yW9CKiA/exec";
 let APK_DRIVE_URL = "https://drive.google.com/uc?export=download&id=1TBcIUjfxqolFUMxuQdkCzM3P7a3tRUGX";
 let CM_REPO = "wonsanggo-ai/conceptmaster";
 let CM_PAGE_URL = "https://wonsanggo-ai.github.io/conceptmaster/";
@@ -312,12 +312,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (nt && notes) nt.textContent = notes;
           if (winUrl && winUrl.startsWith('http')) WIN_DRIVE_URL = winUrl;
           if (apkUrl && apkUrl.startsWith('http')) APK_DRIVE_URL = apkUrl;
-          if (webUrl && webUrl.startsWith('http')) WEB_APP_URL = webUrl;
-          if (webHtmlId && !webHtmlId.startsWith('http')) {
-            WEB_HTML_URL = 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(webHtmlId);
-          } else if (webHtmlId && webHtmlId.startsWith('http')) {
-            WEB_HTML_URL = webHtmlId;
-          }
+          if (webUrl && webUrl.startsWith('http')) WEB_HTML_URL = webUrl;
           if (unlocked) verifyCode();
           break;
         }
